@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Aushang – Möblierte Zimmer, Marktredwitz</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --bg:#fffdf8; --tint:#f6f1e9; --tint-2:#efe9df; --tint-3:#eef2ee;
+    --ink:#292621; --ink-soft:#544c42; --muted:#6a6258;
+    --accent:#3a5b7e; --accent-dark:#2b4663; --green:#5e8c5a;
+    --line:rgba(41,38,33,0.12);
+    --serif:'Newsreader',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body{ margin:0; padding:0; background:#d9d4cb; }
+  body{ font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+  .page{ width:210mm; height:297mm; margin:0 auto; background:var(--bg); overflow:hidden;
+    padding:11mm 13mm 10mm; display:flex; flex-direction:column; gap:4.5mm; }
+  @media screen{ .page{ margin:10mm auto; box-shadow:0 10px 40px rgba(0,0,0,.18); } }
+  @media print{ html,body{ background:var(--bg); } }
+
+  /* Kopfzeile */
+  .top{ display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:3mm; }
+  .mark{ width:9mm; height:9mm; border-radius:2.4mm; background:var(--accent); color:#fff;
+    display:grid; place-items:center; font-family:var(--serif); font-size:15pt; line-height:1; }
+  .brand b{ display:block; font-size:10.5pt; font-weight:600; letter-spacing:-0.01em; }
+  .brand small{ display:block; font-size:7.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:.4mm; }
+  .badge{ display:inline-flex; align-items:center; gap:2mm; padding:1.8mm 3.6mm; border-radius:99px;
+    background:var(--tint-3); border:1px solid rgba(58,91,126,.18); color:var(--accent); font-size:8.5pt; font-weight:600; }
+  .dot{ width:2mm; height:2mm; border-radius:50%; background:var(--green); }
+
+  /* Hero */
+  .hero{ display:grid; grid-template-columns:1fr 76mm; gap:7mm; align-items:stretch; }
+  .hero-copy{ display:flex; flex-direction:column; justify-content:center; }
+  .eyebrow{ font-size:8pt; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:3mm; }
+  h1{ font-family:var(--serif); font-weight:500; font-size:31pt; line-height:1.02; letter-spacing:-0.02em; margin:0 0 3.5mm; }
+  h1 em{ font-style:italic; color:var(--accent); }
+  .lead{ font-size:10pt; line-height:1.48; color:var(--ink-soft); margin:0 0 4mm; }
+  .price-tag{ display:flex; align-items:baseline; gap:2.5mm; }
+  .price-tag .from{ font-size:9pt; color:var(--muted); }
+  .price-tag .num{ font-family:var(--serif); font-size:23pt; line-height:1; color:var(--ink); }
+  .price-tag .unit{ font-size:9pt; color:var(--muted); }
+  .hero-photo{ position:relative; height:68mm; border-radius:4mm; overflow:hidden; }
+  .hero-photo .cap{ position:absolute; left:3mm; bottom:3mm; background:rgba(255,253,248,.95); border-radius:2.5mm;
+    padding:2mm 3mm; font-size:7.5pt; color:var(--muted); }
+  .hero-photo .cap b{ display:block; font-family:var(--serif); font-weight:500; font-size:11pt; color:var(--ink); margin-bottom:.5mm; }
+
+  /* Kennzahlen */
+  .stats{ display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stat{ text-align:center; padding:2.4mm 1mm; border-left:1px solid var(--line); }
+  .stat:first-child{ border-left:0; }
+  .stat .v{ font-family:var(--serif); font-size:14.5pt; line-height:1; }
+  .stat .l{ font-size:6.8pt; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-top:1.5mm; }
+
+  /* Zimmer */
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:3mm; }
+  h2{ font-family:var(--serif); font-weight:500; font-size:17pt; letter-spacing:-0.01em; margin:0; }
+  .sec-head span{ font-size:8pt; color:var(--muted); }
+  .rooms{ display:grid; grid-template-columns:repeat(4,1fr); gap:3.5mm; }
+  .room{ background:#fff; border:1px solid var(--line); border-radius:3mm; overflow:hidden; }
+  .room .ph{ position:relative; height:25mm; }
+  .room .fl{ position:absolute; top:1.8mm; left:1.8mm; padding:.8mm 2.2mm; border-radius:99px; background:rgba(255,253,248,.94);
+    color:var(--accent); font-size:6.5pt; font-weight:600; }
+  .room .fl.av{ top:auto; bottom:1.8mm; color:#3e6b3a; }
+  .room .bd{ padding:2.6mm 3mm 3mm; }
+  .room .t{ display:flex; justify-content:space-between; align-items:baseline; }
+  .room h3{ font-family:var(--serif); font-weight:500; font-size:12pt; margin:0; }
+  .room .rent{ font-weight:600; font-size:10pt; color:var(--accent); white-space:nowrap; }
+  .room .rent small{ font-size:6.8pt; font-weight:600; margin-left:.6mm; }
+  .room .meta{ font-size:7.3pt; color:var(--muted); margin-top:.8mm; }
+  .room .x{ font-size:7.3pt; color:var(--ink-soft); margin-top:1.2mm; line-height:1.35; }
+  .costs{ font-size:7.8pt; color:var(--muted); margin-top:2.5mm; line-height:1.45; }
+  .costs b{ color:var(--ink-soft); font-weight:600; }
+
+  /* Inklusive */
+  .incl{ display:grid; grid-template-columns:1fr 80mm; gap:7mm; }
+  .incl h2{ margin-bottom:2.5mm; }
+  .feat{ display:grid; grid-template-columns:1fr 1fr; gap:0 4mm; }
+  .feat div{ display:flex; gap:2.2mm; align-items:baseline; font-size:8.2pt; color:var(--ink-soft); padding:1.3mm 0; border-bottom:1px solid var(--line); }
+  .feat div::before{ content:""; flex:none; width:1.4mm; height:1.4mm; border-radius:50%; background:var(--accent); transform:translateY(-.4mm); }
+  .map{ position:relative; width:80mm; height:36.25mm; border-radius:3mm; overflow:hidden; border:1px solid var(--line); }
+  .map img{ object-fit:cover; filter:saturate(.75); }
+  .mk{ position:absolute; transform:translate(-50%,-50%); }
+  .mk .d{ display:block; width:2.4mm; height:2.4mm; border-radius:50%; background:var(--ink); border:.5mm solid #fff; }
+  .mk .lb{ position:absolute; left:50%; top:-1.2mm; transform:translate(-50%,-100%); white-space:nowrap; background:rgba(255,253,248,.96);
+    border-radius:1.2mm; padding:.5mm 1.6mm; font-size:6.5pt; font-weight:600; color:var(--ink); border:.25mm solid rgba(41,38,33,.35); }
+  .mk.below .lb{ top:auto; bottom:-1.2mm; transform:translate(-50%,100%); }
+  .mk.home{ transform:translate(-50%,-100%); }
+  .mk.home svg{ display:block; width:7mm; height:9mm; }
+  .mk.home .lb{ top:-.6mm; background:var(--accent); color:#fff; font-size:7pt; border-color:#fff; }
+  .osm{ position:absolute; right:0; bottom:0; background:rgba(255,253,248,.88); font-size:5.2pt; color:var(--muted); padding:.4mm 1.4mm; border-top-left-radius:1.2mm; }
+  .lage-note{ font-size:7.4pt; color:var(--muted); margin-top:1.6mm; }
+
+  /* Fußbereich mit QR */
+  .cta{ margin-top:auto; display:grid; grid-template-columns:34mm 1fr auto; gap:6mm; align-items:center;
+    background:var(--accent); color:#fff; border-radius:4mm; padding:4.5mm 6mm; }
+  .qr{ background:#fff; border-radius:2.5mm; padding:2.2mm; width:34mm; height:34mm; }
+  .qr img{ object-fit:contain; }
+  .cta h2{ color:#fff; font-size:17pt; margin-bottom:1.5mm; }
+  .cta p{ margin:0; font-size:9pt; line-height:1.45; color:rgba(255,255,255,.86); }
+  .cta .url{ display:inline-block; margin-top:2.5mm; font-weight:600; font-size:12pt; color:#fff; letter-spacing:.01em; }
+  .contact{ border-left:1px solid rgba(255,255,255,.25); padding-left:6mm; font-size:8.5pt; line-height:1.5; color:rgba(255,255,255,.86); }
+  .contact .k{ font-size:6.8pt; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+  .contact b{ display:block; font-family:var(--serif); font-weight:500; font-size:13pt; color:#fff; }
+  .contact .tel{ font-weight:600; font-size:11pt; color:#fff; margin-top:1mm; }
+  .fine{ font-size:6.8pt; color:var(--muted); text-align:center; margin-top:-2mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">M</div>
+      <div><b>Kupferhammerstraße 60</b><small>95615 Marktredwitz</small></div>
+    </div>
+    <div class="badge"><span class="dot"></span>3 Zimmer sofort frei · Zimmer 3 ab Februar</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Möblierte Zimmer zur Miete</div>
+      <h1>Ihr Zuhause auf Zeit<br>in <em>Marktredwitz</em></h1>
+      <p class="lead">Möblierte Einzelzimmer in einem gepflegten Einfamilienhaus. Küche, Wohnzimmer, zwei Bäder und der große Garten werden gemeinsam genutzt. Jedes Zimmer ist einzeln mietbar, die Mietverträge sind befristet.</p>
+      <div class="price-tag"><span class="from">ab</span><span class="num">375 €</span><span class="unit">Warmmiete im Monat</span></div>
+    </div>
+    <div class="hero-photo">
+      <img src="../_images/Haus/001.jpg" alt="Das Haus Kupferhammerstraße 60">
+      <div class="cap"><b>Ruhig gelegen</b>Schulen, Bahnhof und Innenstadt ca. 7 Min. mit dem Rad</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">4</div><div class="l">Zimmer</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">Bäder</div></div>
+    <div class="stat"><div class="v">112 m²</div><div class="l">Wohnfläche</div></div>
+    <div class="stat"><div class="v">806 m²</div><div class="l">Grundstück</div></div>
+    <div class="stat"><div class="v">befristet</div><div class="l">Mietvertrag</div></div>
+  </div>
+
+  <div>
+    <div class="sec-head"><h2>Die vier Zimmer</h2><span>einzeln mietbar · möbliert · abschließbar</span></div>
+    <div class="rooms">
+      <div class="room">
+        <div class="ph"><img src="../_images/EG/Schlafzimmer/001.JPG" alt=""><span class="fl">Erdgeschoss</span></div>
+        <div class="bd"><div class="t"><h3>Zimmer 1</h3><span class="rent">415 €<small>warm</small></span></div>
+          <div class="meta">12 m² · 340 € + 75 € NK</div>
+          <div class="x">Hell, direkt neben Küche und Wohnzimmer</div></div>
+      </div>
+      <div class="room">
+        <div class="ph"><img src="../_images/EG/KleinesZimmer/001.JPG" alt=""><span class="fl">Erdgeschoss</span></div>
+        <div class="bd"><div class="t"><h3>Zimmer 2</h3><span class="rent">375 €<small>warm</small></span></div>
+          <div class="meta">10,36 m² · 300 € + 75 € NK</div>
+          <div class="x">Ruhig und kompakt, mit Gartenblick</div></div>
+      </div>
+      <div class="room">
+        <div class="ph"><img src="../_images/1OG/Zimmer/001.JPG" alt=""><span class="fl">Dachgeschoss</span><span class="fl av">Frei ab 3. Februar</span></div>
+        <div class="bd"><div class="t"><h3>Zimmer 3</h3><span class="rent">465 €<small>warm</small></span></div>
+          <div class="meta">14,28 m² · 390 € + 75 € NK</div>
+          <div class="x">Schreibtisch, Bett, Schrank, kleines Sofa</div></div>
+      </div>
+      <div class="room">
+        <div class="ph"><img src="../_images/1OG/Zimmer2/001.JPG" alt=""><span class="fl">Dachgeschoss</span></div>
+        <div class="bd"><div class="t"><h3>Zimmer 4</h3><span class="rent">505 €<small>warm</small></span></div>
+          <div class="meta">14 m² · 430 € + 75 € NK</div>
+          <div class="x">Ankleidezimmer (7,86 m²), höhenverstellbarer Schreibtisch</div></div>
+      </div>
+    </div>
+    <div class="costs"><b>Alle Preise sind Warmmiete pro Monat:</b> Kaltmiete plus 75 € Nebenkosten, Heizung inklusive. Kaution: zwei Kaltmieten, zahlbar in drei Monatsraten.</div>
+  </div>
+
+  <div class="incl">
+    <div>
+      <h2>Inklusive</h2>
+      <div class="feat">
+        <div>Voll eingerichtete Küche</div>
+        <div>Wohnzimmer zur Mitbenutzung</div>
+        <div>Zwei Bäder und Gäste-WC</div>
+        <div>Großer Garten mit Terrasse</div>
+        <div>Waschmaschine und Trockner</div>
+        <div>Garage und Stellplätze</div>
+        <div>Supermarkt ca. 1 Min. entfernt</div>
+        <div>WLAN auf Anfrage</div>
+      </div>
+    </div>
+    <div>
+      <h2>Lage</h2>
+      <div class="map">
+        <img src="karte-osm.png" alt="Karte: Kupferhammerstraße 60 in Marktredwitz">
+        <div class="mk" style="left:15.05%;top:48.52%"><span class="d"></span><span class="lb">Bahnhof</span></div>
+        <div class="mk below" style="left:51.21%;top:14.32%"><span class="d"></span><span class="lb">Schulen</span></div>
+        <div class="mk home" style="left:78.77%;top:70.71%">
+          <span class="lb">Kupferhammerstraße 60</span>
+          <svg viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z" fill="#3a5b7e" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="11.5" r="4.6" fill="#fff"/></svg>
+        </div>
+        <div class="osm">© OpenStreetMap-Mitwirkende</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="qr"><img src="qr-zimmer-psue-de.svg" alt="QR-Code zu zimmer.psue.de"></div>
+    <div>
+      <h2>Fotos, Grundrisse und Anfrage</h2>
+      <p>QR-Code scannen: Dort finden Sie alle Bilder, den Video-Rundgang und das Anfrageformular.</p>
+      <span class="url">zimmer.psue.de</span>
+    </div>
+    <div class="contact">
+      <div class="k">Ansprechpartner</div>
+      <b>Manfred Süß</b>
+      <div class="tel">0172 820 93 50</div>
+      Mo–Fr, gerne auch abends
+    </div>
+  </div>
+
+  <div class="fine">Kupferhammerstraße 60, 95615 Marktredwitz · Alle Mietverträge sind befristet · Irrtümer vorbehalten</div>
+</div>
+</body>
+</html>
